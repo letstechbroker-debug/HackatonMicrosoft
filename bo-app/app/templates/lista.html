@@ -12,6 +12,7 @@
             <th>Número</th>
             <th>Tipo</th>
             <th>Solicitante</th>
+            <th>CPF</th>
             <th>Data do fato</th>
             <th>Local</th>
         </tr>
@@ -22,6 +23,7 @@
             <td><a href="/boletins/{{ boletim.numero_bo }}">{{ boletim.numero_bo }}</a></td>
             <td><span class="etiqueta-tipo">{{ boletim.tipo }}</span></td>
             <td>{{ boletim.solicitante }}</td>
+            <td>{{ boletim.cpf or "N/A" }}</td>
             <td>{{ boletim.data_hora }}</td>
             <td>{{ boletim.local }}</td>
         </tr>

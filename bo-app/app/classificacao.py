@@ -59,6 +59,7 @@ def montar_boletim(ocorrencia: Ocorrencia, total_existente: int) -> BoletimOcorr
     return BoletimOcorrencia(
         numero_bo=numero_bo,
         solicitante=ocorrencia.solicitante,
+        cpf=ocorrencia.cpf,
         data_hora=ocorrencia.data_hora,
         local=ocorrencia.local,
         tipo=tipo,

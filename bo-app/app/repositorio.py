@@ -20,8 +20,17 @@ def carregar_boletins() -> list[dict]:
     """
     if not CAMINHO_DADOS.exists():
         return []
-    with open(CAMINHO_DADOS, "r", encoding="utf-8") as arquivo:
-        return json.load(arquivo)
+
+    try:
+        with open(CAMINHO_DADOS, "r", encoding="utf-8") as arquivo:
+            boletins = json.load(arquivo)
+    except (json.JSONDecodeError, OSError):
+        return []
+
+    for boletim in boletins:
+        boletim.setdefault("cpf", "N/A")
+
+    return boletins
 
 
 def salvar_boletim(boletim: BoletimOcorrencia) -> None:
